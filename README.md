@@ -33,7 +33,7 @@
 
 ## Install
 
-You need Windows 10 or 11, 64-bit. Other systems are not supported for now.
+You need Windows 10 or 11, 64-bit. Other systems are not supported for now, see [other platforms](#other-platforms).
 
 1. Download `Signalmast-Terminals-Setup.exe` from [Releases](https://github.com/Nautic-Administration-Tools/signalmast-terminals/releases).
 2. Run it. It installs for your account only and needs no administrator rights.
@@ -81,6 +81,12 @@ Tested on Windows with automated tests, and in earlier versions with real SSH, S
 - several monitors with different scaling
 
 There has been no independent security audit. Please [report a problem](https://github.com/Nautic-Administration-Tools/signalmast-terminals/issues). Report a security problem [in private](SECURITY.md).
+
+## Other platforms
+
+Signalmast is written in Rust with cross-platform libraries, so it should be relatively easy to port to Linux and macOS. The code for Windows is kept apart from the rest, and paths for Linux and macOS are already there. They are not tested at the moment, and there are no downloads for them.
+
+Some parts need more work than others: the embedded RDP window, the built-in X server and the encryption by Windows of saved access keys use Windows itself. Help with a port is welcome, start with [development](docs/development.md).
 
 ## Privacy
 
