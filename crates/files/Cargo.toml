@@ -1,0 +1,35 @@
+[package]
+name = "signalmast-files"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[features]
+# Hooks for the tests of other crates.
+testing = ["signalmast-core/testing"]
+
+[dependencies]
+signalmast-core.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+quick-xml.workspace = true
+rfd.workspace = true
+rustls.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+ureq.workspace = true
+url.workspace = true
+webpki-roots.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+signalmast-core = { workspace = true, features = ["testing"] }
+egui_kittest.workspace = true
+serde_json.workspace = true
+tiny_http.workspace = true

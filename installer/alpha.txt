@@ -1,0 +1,9 @@
+Signalmast Terminals is part of Nautic Administration Tools (NAT).
+
+THIS IS ALPHA SOFTWARE
+
+Things can break or change between releases. Keep a backup of your sessions and your vault, and keep another way to reach your servers.
+
+This is free software under the GNU General Public License, version 3. It comes without any warranty. The file LICENSE has the full text.
+
+Setup installs only for your own account and needs no administrator rights. Your sessions, settings and vault stay in the folder of the program. An update or uninstall does not touch them.

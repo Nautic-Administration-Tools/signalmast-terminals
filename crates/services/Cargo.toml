@@ -1,0 +1,24 @@
+[package]
+name = "signalmast-services"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+signalmast-core.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+getrandom.workspace = true
+socket2.workspace = true
+subtle.workspace = true
+tempfile.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+signalmast-core = { workspace = true, features = ["testing"] }
+egui_kittest.workspace = true
+serde_json.workspace = true

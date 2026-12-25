@@ -1,0 +1,9 @@
+# Caddy gets and renews the certificate itself when the name is reachable from the internet.
+# For a name inside your network, add the line "tls internal" and trust Caddy's root certificate
+# on every computer, or "tls /path/cert.pem /path/key.pem" for a certificate of your own.
+{$SIGNALMAST_DOMAIN} {
+	request_body {
+		max_size 9MB
+	}
+	reverse_proxy signalmast-share:8787
+}

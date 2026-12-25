@@ -1,0 +1,18 @@
+{
+  "id": "org.example.containers",
+  "name": "Containers",
+  "version": "1.0",
+  "protocol": 1,
+  "adds": [
+    {
+      "type": "terminal", "id": "docker", "name": "Docker container",
+      "address": "Container",
+      "run": ["docker", "exec", "-it", "{address}", "sh"]
+    },
+    {
+      "type": "terminal", "id": "kubernetes", "name": "Kubernetes pod",
+      "address": "Pod",
+      "run": ["kubectl", "exec", "-it", "{address}", "--", "sh"]
+    }
+  ]
+}

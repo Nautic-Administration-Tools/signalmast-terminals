@@ -1,0 +1,31 @@
+[package]
+name = "signalmast-core"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[features]
+# Hooks for the tests of other crates.
+testing = []
+
+[dependencies]
+anyhow.workspace = true
+eframe.workspace = true
+getrandom.workspace = true
+rpassword.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+socket2.workspace = true
+subtle.workspace = true
+tempfile.workspace = true
+ureq.workspace = true
+url.workspace = true
+webpki-roots.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true

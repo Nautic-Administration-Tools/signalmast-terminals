@@ -1,0 +1,12 @@
+{
+  "id": "org.example.server-facts",
+  "name": "Server facts",
+  "version": "1.0",
+  "protocol": 1,
+  "program": { "windows": "run.cmd" },
+  "adds": [
+    { "type": "command", "id": "names", "name": "Look up the names of this server", "needs": ["session"] },
+    { "type": "command", "id": "errors", "name": "Show the errors in this terminal", "needs": ["output"] },
+    { "type": "command", "id": "quote", "name": "Type the selected text again, in quotes", "needs": ["selection"] }
+  ]
+}

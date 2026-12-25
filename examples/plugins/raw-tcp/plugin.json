@@ -1,0 +1,10 @@
+{
+  "id": "org.example.raw-tcp",
+  "name": "Raw TCP",
+  "version": "1.0",
+  "protocol": 1,
+  "program": { "windows": "run.cmd" },
+  "adds": [
+    { "type": "terminal", "id": "raw", "name": "Raw TCP connection", "address": "Host", "port": 23 }
+  ]
+}

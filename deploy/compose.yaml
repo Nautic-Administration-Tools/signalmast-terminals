@@ -1,0 +1,31 @@
+# The shared session list with HTTPS. Set the name of this server in a file called .env beside
+# this one: SIGNALMAST_DOMAIN=sessions.example.org
+# Then: docker compose up -d --build
+#       docker compose exec signalmast-share /signalmast-share people add YOURNAME admin
+services:
+  signalmast-share:
+    build: ..
+    image: signalmast-share:0.16
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - sessions:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      signalmast-share:
+        condition: service_healthy
+    environment:
+      SIGNALMAST_DOMAIN: ${SIGNALMAST_DOMAIN:?Set SIGNALMAST_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  sessions:
+  certificates:

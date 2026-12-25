@@ -1,0 +1,5 @@
+# Bash and Cygwin cannot read scripts with Windows line endings.
+*.sh text eol=lf
+# Command files need Windows line endings.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

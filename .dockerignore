@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!src/
+src/*
+!src/share.rs
+!src/share/
+!Cargo.lock
+!Cargo.toml

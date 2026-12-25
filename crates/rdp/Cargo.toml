@@ -1,0 +1,27 @@
+[package]
+name = "signalmast-rdp"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+signalmast-core.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+raw-window-handle.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+signalmast-terminal.workspace = true
+x11-dl.workspace = true
+
+[dev-dependencies]
+signalmast-core = { workspace = true, features = ["testing"] }
+signalmast-terminal = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+tempfile.workspace = true
+

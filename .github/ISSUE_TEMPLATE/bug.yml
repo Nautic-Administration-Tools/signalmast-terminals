@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove server names, user names and passwords. For a security problem, use Security, Report a vulnerability instead.
+  - type: input
+    id: version
+    attributes: {label: Version, description: "At the bottom right of the window", placeholder: 0.16 alpha}
+    validations: {required: true}
+  - type: input
+    id: windows
+    attributes: {label: Windows version, placeholder: Windows 11 24H2}
+  - type: input
+    id: kind
+    attributes: {label: Type of session or tool, placeholder: SSH}
+  - type: textarea
+    id: steps
+    attributes: {label: What did you do and what happened?}
+    validations: {required: true}

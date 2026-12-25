@@ -1,0 +1,27 @@
+name: Release
+on:
+  push: {tags: ["v*"]}
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run: {shell: pwsh}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the version in Cargo.toml
+        run: |
+          $version = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version = "([^"]+)"').Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is not v$version" }
+      - run: cargo build --workspace --locked
+      - run: cargo test --workspace --locked
+      - run: |
+          $env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$HOME=~"
+          cargo build --release --locked
+      - run: installer\package.ps1
+      - name: Publish as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME --prerelease --verify-tag --title "Signalmast Terminals $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file .github/release.md (Get-Item target\package\*).FullName

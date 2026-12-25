@@ -1,0 +1,152 @@
+[package]
+name = "signalmast-term"
+version = "0.16.0-alpha"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Terminals, remote desktops, files and tunnels in one window for Windows"
+repository = "https://github.com/Nautic-Administration-Tools/signalmast-terminals"
+
+[dependencies]
+signalmast-core.workspace = true
+signalmast-vault.workspace = true
+signalmast-files.workspace = true
+signalmast-links.workspace = true
+signalmast-plugins.workspace = true
+signalmast-services = { workspace = true, optional = true }
+signalmast-terminal.workspace = true
+signalmast-mosh = { workspace = true, optional = true }
+signalmast-vnc = { workspace = true, optional = true }
+signalmast-x11 = { workspace = true, optional = true }
+signalmast-rdp = { workspace = true, optional = true }
+anyhow.workspace = true
+eframe.workspace = true
+getrandom.workspace = true
+httparse.workspace = true
+image.workspace = true
+raw-window-handle.workspace = true
+rfd.workspace = true
+rpassword.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+tempfile.workspace = true
+tiny_http.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+signal-hook-registry.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+signalmast-core = { workspace = true, features = ["testing"] }
+signalmast-files = { workspace = true, features = ["testing"] }
+signalmast-terminal = { workspace = true, features = ["testing"] }
+signalmast-x11 = { workspace = true, features = ["testing"] }
+egui_kittest.workspace = true
+ureq.workspace = true
+
+# Modules that a build can leave out, for example while working on one of them:
+# cargo build --no-default-features --features x11
+[features]
+default = ["mosh", "rdp", "tools", "vnc", "x11"]
+mosh = ["dep:signalmast-mosh"]
+rdp = ["dep:signalmast-rdp"]
+# The network and key tools and the TFTP, FTP and HTTP servers.
+tools = ["dep:signalmast-services"]
+vnc = ["dep:signalmast-vnc"]
+x11 = ["dep:signalmast-x11"]
+
+# Unit tests are in the library.
+[[bin]]
+name = "signalmast-term"
+path = "src/bin/signalmast-term.rs"
+test = false
+
+[[bin]]
+name = "signalmast-cli"
+path = "src/bin/signalmast-cli.rs"
+test = false
+
+[[bin]]
+name = "signalmast-share"
+path = "src/share.rs"
+
+[workspace]
+members = ["crates/*"]
+
+# The Dockerfile takes [package], which must come right before [dependencies], and the versions
+# from the lines below.
+[workspace.dependencies]
+signalmast-core = { path = "crates/core" }
+signalmast-files = { path = "crates/files" }
+signalmast-links = { path = "crates/links" }
+signalmast-mosh = { path = "crates/mosh" }
+signalmast-plugins = { path = "crates/plugins" }
+signalmast-rdp = { path = "crates/rdp" }
+signalmast-services = { path = "crates/services" }
+signalmast-terminal = { path = "crates/terminal" }
+signalmast-vault = { path = "crates/vault" }
+signalmast-vnc = { path = "crates/vnc" }
+signalmast-x11 = { path = "crates/x11" }
+ab_glyph = "0.2"
+aes = "0.8"
+anyhow = "1"
+argon2 = { version = "0.5", features = ["zeroize"] }
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+des = "0.8"
+eax = "0.5"
+eframe = { version = "0.31", default-features = false, features = ["accesskit", "default_fonts", "glow", "x11", "wayland"] }
+egui_kittest = { version = "0.31", features = ["eframe"] }
+flate2 = { version = "1", features = ["zlib-rs"] }
+getrandom = "0.3"
+hmac = "0.12"
+httparse = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+md-5 = "0.10"
+ocb3 = "0.1"
+portable-pty = "0.9"
+quick-xml = "0.37"
+raw-window-handle = "0.6"
+rfd = "0.15"
+rpassword = "7"
+rsa = "0.9.10"
+rustls-native-certs = "0.8"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serialport = { version = "4", default-features = false }
+sha1 = "0.10"
+sha2 = "0.10"
+signal-hook-registry = "1"
+socket2 = "0.5"
+subtle = "2"
+tempfile = "3"
+tiny_http = "0.12"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+url = "2"
+vt100 = "0.18"
+webpki-roots = "0.26"
+windows = { version = "0.58", features = ["Win32_Devices", "Win32_Devices_Communication", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_Storage_Xps", "Win32_System_Com", "Win32_System_Console", "Win32_System_DataExchange", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Pipes", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+x11-dl = "2.21"
+zeroize = { version = "1", features = ["derive"] }
+
+[profile.dev]
+debug = 0
+
+# Panics must unwind: the terminal and VNC parsers catch them.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 3

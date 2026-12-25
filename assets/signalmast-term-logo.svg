@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256">
+  <title>Signalmast Terminals</title>
+  <defs>
+    <linearGradient id="night" x2="0.35" y2="1">
+      <stop stop-color="#173858"/><stop offset="1" stop-color="#08172f"/>
+    </linearGradient>
+    <linearGradient id="sail" x2="0.45" y2="1">
+      <stop stop-color="#88ffdc"/><stop offset="1" stop-color="#17d5c9"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="1" y2="0">
+      <stop stop-color="#2795ff"/><stop offset="1" stop-color="#50f8d1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#night)" stroke="#42728b" stroke-width="3"/>
+  <path d="M56 77 L104 117 L56 157" stroke="#f4fbff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139 35 Q191 77 211 148 Q169 142 118 160 Q148 106 139 35Z" fill="url(#sail)"/>
+  <path d="M36 181 C102 208 145 146 222 167 C177 172 142 220 84 209 Q54 204 36 181Z" fill="url(#sea)"/>
+<g font-family="Segoe UI, sans-serif" font-weight="700" letter-spacing="-3"><text x="292" y="122" font-size="118" fill="#102744">Signalmast</text><text x="296" y="216" font-size="84" fill="#00847f">Terminals</text></g>
+</svg>

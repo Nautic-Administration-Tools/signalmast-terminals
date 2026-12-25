@@ -1,0 +1,28 @@
+[package]
+name = "signalmast-terminal"
+version = "0.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[features]
+# Hooks for the tests of other crates.
+testing = ["signalmast-core/testing"]
+
+[dependencies]
+signalmast-core.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+image.workspace = true
+portable-pty.workspace = true
+url.workspace = true
+vt100.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+signalmast-core = { workspace = true, features = ["testing"] }
+signalmast-links = { workspace = true }
+egui_kittest.workspace = true
+tempfile.workspace = true
