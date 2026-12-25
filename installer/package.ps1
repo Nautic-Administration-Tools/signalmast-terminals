@@ -1,4 +1,4 @@
-# Makes the files of a release in target\package. Build with cargo build --release --locked first.
+# Makes the files of a release in target\package. Run build.ps1 first.
 param([string]$Programs = 'target\release')
 $ErrorActionPreference = 'Stop'
 Set-Location "$PSScriptRoot\.."
@@ -33,6 +33,7 @@ $home1 = $latin.GetString([Text.Encoding]::UTF8.GetBytes($HOME))
 $bad += foreach ($exe in Get-ChildItem $stage -Filter signalmast-*.exe) {
     $text = $latin.GetString([IO.File]::ReadAllBytes($exe.FullName))
     if ($text.IndexOf($home1, [StringComparison]::OrdinalIgnoreCase) -ge 0) { "$($exe.Name) contains $HOME" }
+    if ($text -match '(?i)vcruntime\d+\.dll') { "$($exe.Name) needs $($Matches[0]), which a new Windows does not have" }
 }
 if ($bad) { throw "Fix this first:`n$($bad -join "`n")" }
 

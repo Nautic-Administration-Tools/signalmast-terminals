@@ -193,12 +193,11 @@ The editable mark is `assets/signalmast-term.svg`. The desktop embeds the PNG fo
 `installer/package.ps1` makes the files of a release in `target/package`: a portable ZIP file, the installer and `SHA256SUMS.txt`. It takes the programs from `target/release`, downloads Inno Setup from NuGet with a fixed checksum, and stops when the package has a broken link or a private file.
 
 ```powershell
-$env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$HOME=~"
-cargo build --release --locked
+installer\build.ps1
 installer\package.ps1
 ```
 
-The first line keeps your user name out of the programs, because error messages otherwise contain the path of the build folder.
+The first script builds the C runtime into the programs, so that they start on every Windows, and keeps your user name out of them. Error messages otherwise contain the path of the build folder.
 
 GitHub Actions does the same. `build.yml` tests every change on Windows and tries the container image of the sharing server. `release.yml` builds, tests and publishes a prerelease for a tag such as `v0.16.0-alpha`. The tag must match the version in Cargo.toml.
 

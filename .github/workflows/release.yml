@@ -16,9 +16,7 @@ jobs:
           if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is not v$version" }
       - run: cargo build --workspace --locked
       - run: cargo test --workspace --locked
-      - run: |
-          $env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$HOME=~"
-          cargo build --release --locked
+      - run: installer\build.ps1
       - run: installer\package.ps1
       - name: Publish as a prerelease
         env:
