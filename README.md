@@ -75,7 +75,7 @@ Get-FileHash .\Signalmast-Terminals-Setup.exe
 
 Tested on Windows with automated tests, and in earlier versions with real SSH, SFTP, FTP, Telnet, VNC, Mosh, RDP and X11 programs. Not tested yet:
 
-- the container image, Compose and Kubernetes files on a real server
+- Compose with HTTPS and Kubernetes for the shared list. Only the container image itself is tested
 - an RDP gateway, and RDP with printers, drives and smart cards
 - serial hardware, Amazon S3 itself, and VNC to a Mac
 - several monitors with different scaling

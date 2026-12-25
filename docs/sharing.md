@@ -126,7 +126,7 @@ kubectl exec -n signalmast deploy/signalmast-share -- /signalmast-share people a
 
 It runs one pod with a volume of its own. Do not raise the number of replicas: each list needs exactly one server. The ingress needs a TLS secret, for example from cert-manager.
 
-These container and Kubernetes files were not run for this release. The build recipe of the image was checked by compiling it for Linux without Docker.
+GitHub builds the image on Linux and tests it with the command line client after every change. The Compose, Caddy and Kubernetes files were not run yet.
 
 ## Update a server from before 0.13
 
