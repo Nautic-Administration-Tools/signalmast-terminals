@@ -409,12 +409,10 @@ mod tests {
     /// unlocked and refused.
     #[test]
     fn an_assistant_attaches_a_login_after_the_user_unlocks_the_vault() {
-        let program = std::env::current_exe().unwrap();
-        let folder = program.ancestors().nth(2).unwrap().to_owned();
-        let program = folder.join(format!("signalmast-cli{}", std::env::consts::EXE_SUFFIX));
-        if !program.exists() {
+        let Some(program) = signalmast_core::testing::program("signalmast-cli") else {
             return eprintln!("skipped: build signalmast-cli first");
-        }
+        };
+        let folder = program.parent().unwrap().to_owned();
         let own = tempfile::tempdir().unwrap();
         let path = |name: &str| own.path().join(name).display().to_string();
         let (source, safe) = (path("list.json"), path("v.vault"));

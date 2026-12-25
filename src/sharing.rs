@@ -781,12 +781,9 @@ mod tests {
     /// replace the key, and go back to the own list.
     #[test]
     fn a_team_list_from_beginning_to_end() {
-        let program = std::env::current_exe().unwrap();
-        let program = program.ancestors().nth(2).unwrap();
-        let program = program.join(format!("signalmast-share{}", std::env::consts::EXE_SUFFIX));
-        if !program.exists() {
+        let Some(program) = signalmast_core::testing::program("signalmast-share") else {
             return eprintln!("skipped: build signalmast-share first");
-        }
+        };
         let folder = tempfile::tempdir().unwrap();
         // The listener ends here, so that the server can have its port.
         let at = std::net::TcpListener::bind("127.0.0.1:0")
